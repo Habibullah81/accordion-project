@@ -1,7 +1,8 @@
 import React from 'react'
+import AccordionItem from './AccordionItem'
 
 const Accordion = () => {
-    const Accordin = [
+    const faqs = [
         {
             question:  "is Frontend Mentor free?",
             answer: "yes,it is free"
@@ -19,7 +20,13 @@ const Accordion = () => {
         },
     ]
   return (
-    <div>
+    <div className="max-w-lg  mx-auto bg-white p-6 rounded-2xl shadow-lg md:max-w-xl">
+        <h2>what is Frontend Mentor ,and how will it help me</h2>
+        <h1 className="text-3xl font-bold mb-6 text-purple-700 text-center md:text-left">FAQS</h1>
+        {faqs.map((faq,index) =>(
+            <AccordionItem key ={index} {...faq} />
+        )
+    ) }
       
     </div>
   )
